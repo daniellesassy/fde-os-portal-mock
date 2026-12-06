@@ -32,30 +32,49 @@
 .newc{font-size:11px;font-weight:800;color:#2f2b26;display:inline-flex;align-items:center;gap:6px}
 .newc::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
 .offtag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.4px;color:#fff;background:var(--off);border-radius:999px;padding:2px 7px;vertical-align:1px}
-/* generalists */
-.team{margin:0 0 34px}
-.team h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
-.team h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.team h3 span{color:var(--mute);font-weight:700;letter-spacing:0;text-transform:none}
-.gl{display:grid;grid-template-columns:240px 150px repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.gl>div{padding:12px 10px;border-bottom:1px solid var(--line);min-width:0;display:flex;align-items:center;gap:10px}
-.gl .hd{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mute);padding:8px 10px}
-.who{display:flex;align-items:center;gap:10px;min-width:0}
-.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:var(--c,#6b655c)}
-.who b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who small{font-size:11px;color:var(--mute);font-weight:600}
-.wk{display:flex;flex-direction:column;gap:5px}
-.wk .dd{display:flex;gap:3px}
-.wk .dd span{width:24px;height:24px;border-radius:6px;background:#efe7da;font-size:11px;font-weight:800;color:#5e574c;display:grid;place-items:center;position:relative}
-.wk .dd span.off{background:var(--off);color:#fff}
-.wk .dd span.today::after{content:"";position:absolute;left:5px;right:5px;bottom:-5px;height:2px;border-radius:2px;background:var(--ink)}
-.wk small{font-size:11px;font-weight:700;color:var(--off)}
-.gslot{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;width:100%;cursor:pointer}
-.gslot img{width:30px;height:44px;border-radius:7px;object-fit:cover;object-position:top}
-.gslot b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gslot small{font-size:11px;color:var(--mute);font-weight:600}
-.free{font-size:12px;color:#a39b8f;font-weight:600}
-.rowoff>div{background:linear-gradient(0deg,#4a5d7c0d,#4a5d7c0d)}
+/* generalists (Playables Overview style) */
+.wsum{display:flex;gap:34px;align-items:baseline;flex-wrap:wrap;margin:0 0 10px}
+.wsum span{font-size:14px;color:var(--mute);font-weight:600}
+.wsum b{font:700 40px/1 Antonio,Impact,sans-serif;color:var(--ink);margin-right:8px}
+.wnote{font-size:12px;color:var(--mute);margin:0 0 18px}
+.wsearch{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;background:var(--ivory);padding:11px 16px;width:min(330px,100%);margin:0 0 22px;color:var(--ink)}
+.wt{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ivory)}
+.wt-h,.wt-r{display:grid;grid-template-columns:230px repeat(3,minmax(0,1fr));gap:0 18px}
+.wt-h{background:#efe6d8;padding:14px 18px;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mute)}
+.wt-team{display:flex;align-items:baseline;gap:14px;padding:14px 18px;background:var(--tint);border-top:2px solid var(--c)}
+.wt-team h3{margin:0;font:700 22px/1 Antonio,Impact,sans-serif;text-transform:uppercase;color:var(--c)}
+.wt-team p{margin:0;font-size:12px;color:var(--pillInk);font-weight:600}
+.wt-team small{margin-left:auto;font-size:11px;font-weight:700;color:var(--c)}
+.wt-r{padding:12px 18px;border-top:1px solid var(--line);border-left:4px solid var(--c);padding-left:14px}
+.wt-p{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:4px}
+.wt-p .nm{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;min-width:0}
+.wt-p .nm span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt-p small{font-size:11px;color:var(--mute);font-weight:600}
+.av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:var(--c,#6b655c)}
+.wdays{display:flex;gap:4px;margin-top:2px}
+.wdays span{width:22px;height:22px;border-radius:6px;background:#efe7da;font-size:11px;font-weight:700;color:#5e574c;display:grid;place-items:center;position:relative}
+.wdays span.off{background:var(--off);color:#fff}
+.wdays span.today::after{content:"";position:absolute;left:5px;right:5px;bottom:-5px;height:2px;border-radius:2px;background:var(--ink)}
+.wt-p .offnote{color:var(--off);font-weight:700}
+.sl{border-radius:12px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:4px;background:#f1e3cc;border-left:3px solid #c98a3c;cursor:pointer;text-align:left;font:inherit;color:inherit;border-top:0;border-right:0;border-bottom:0}
+.sl:hover{filter:brightness(.98)}
+.sl .k{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9a6a2c}
+.sl .k img{width:16px;height:16px;border-radius:4px;object-fit:cover}
+.sl b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl .wk{font-size:11px;color:var(--mute);font-weight:600}
+.sl .age{font-size:12px;font-weight:800;color:#7d5626;margin-top:6px}
+.sl .tr{height:5px;border-radius:4px;background:#e2d3bd;overflow:hidden}.sl .tr i{display:block;height:100%;background:#c98a3c;border-radius:4px}
+.sl .since{font-size:10px;color:var(--mute);font-weight:600}
+.sl.q{background:#e5e8dc;border-left-color:#7e9171}.sl.q .k{color:#56694a}.sl.q .age{color:#56694a}.sl.q .tr{background:repeating-linear-gradient(90deg,#c2c9b6 0 6px,transparent 6px 10px)}
+.sl.need{background:none;border:1.5px dashed #d2c6b4;align-items:center;justify-content:center;color:#75644f;min-height:104px;cursor:pointer}
+.sl.need b{font-weight:600;font-size:12px}.sl.need small{font-size:11px}
+@media (max-width:900px){
+ .wt-h{display:none}
+ .wt-r{grid-template-columns:1fr;gap:8px}
+ .wt-team{flex-wrap:wrap}.wt-team small{margin-left:0;flex-basis:100%}
+ .sl.need{min-height:52px}.sl.need~.sl.need{display:none}
+ .wsum{gap:18px}.wsum b{font-size:32px}
+}
 /* dialogs */
 dialog.panel{border:0;padding:0;margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(520px,100vw);background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px #19171326}
 dialog.panel::backdrop{background:#19171340}
@@ -95,6 +114,7 @@ dialog.mid::backdrop{background:#19171359}
 .drop{border:1.5px dashed #cfc4b3;border-radius:14px;padding:16px;text-align:center;font-size:12px;color:var(--mute);font-weight:600}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
 .acts{display:flex;gap:10px;justify-content:flex-end;padding:16px 26px;border-top:1px solid var(--line)}
+.wrap{padding-bottom:72px}
 .mockbar{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;gap:4px;align-items:center;padding:4px 4px 4px 12px;border-radius:999px;background:#191713;color:#fff;font-size:11px;font-weight:700;box-shadow:0 8px 24px #19171340}
 .mockbar button{border:0;border-radius:999px;padding:6px 11px;font:inherit;background:none;color:#ffffffb0;cursor:pointer}
 .mockbar button[aria-pressed=true]{background:#fff;color:#191713}
@@ -175,7 +195,6 @@ dialog :focus-visible{outline-color:#191713}
  .bar{flex-wrap:nowrap}
  .bar .tabs{flex:1;min-width:0}
  .bar .sp{display:none}
- .wk{align-items:flex-start}
  .bar .meta{display:none}
  #newBrief{width:44px;height:44px;padding:0;font-size:0;flex:none}
  #newBrief::before{content:"+";font-size:20px}
@@ -183,11 +202,6 @@ dialog :focus-visible{outline-color:#191713}
  .icon{width:44px;height:44px}
  .lib{display:inline-flex;align-items:center;padding:0 6px}
  .title button,.st{min-height:44px;display:flex;align-items:center}
- .gl{grid-template-columns:1fr}
- .gl .hd{display:none}
- .gl>div{border-bottom:0;padding:4px 0}
- .gl>div.who{padding-top:14px;border-top:1px solid var(--line)}
- .gl>div:empty,.gl>div:has(> .free){display:none}
 }
 </style>
 </head>
@@ -250,10 +264,10 @@ const GAMES=[
  {id:'cb',name:'Castle Busters',client:'Moon Active',img:A+'emblems/castle-busters.png'},
 ];
 const TEAMS=[
- {id:'exp',name:'Exploration',c:'#2e8b85'},
- {id:'stkrk',name:'STK RK',c:'#2f4a7a'},
- {id:'stkrm',name:'STK RM',c:'#7a3d6b'},
- {id:'none',name:'Not in a team',c:'#8a8174'},
+ {id:'exp',name:'Exploration',c:'#2e7d77',tint:'#e2eeeb',note:'New concepts and full gameplay explorations'},
+ {id:'stkrk',name:'STK RK',c:'#2f4a7a',tint:'#e3e7ef',note:'Save the King · Royal Kingdom'},
+ {id:'stkrm',name:'STK RM',c:'#7a3d6b',tint:'#ece3ea',note:'Save the King · Royal Match'},
+ {id:'none',name:'Not in a team',c:'#6f675c',tint:'#ece7df',note:'Other generalists'},
 ];
 // off: weekday indexes 0..4 (Mon..Fri) this week; today = Fri (4)
 const PEOPLE=[
@@ -378,12 +392,6 @@ function fillWeek(wk){
 function viewFinal(){
   const W=fillWeek(1);
   const gs=W.games.filter(g=>g.count||g.rest.length||g.fixes.length);
-  const pct=g=>g.count?(g.count-g.missing)/g.count*100:0;
-  const head=`<section class="dlv" aria-label="This week's delivery"><div class="dlv-h"><div class="t"><p class="ey">This week's delivery · ${WEEKS[0][0]} · 30 Nov–4 Dec</p><h2>${W.total?W.filled+' of '+W.total+' in':'No plan for this week yet'}</h2></div>
-    ${W.total?`<div class="tot ${W.missing?'':'done'}"><strong>${W.missing}</strong><span>${W.missing?'missing':'complete'}<small>Empty boxes are still to come</small></span></div>`:''}
-    <button class="btn" data-sk="1">Edit this week's plan</button></div>
-    ${W.total?`<div class="dbar" role="img" aria-label="${W.filled} of ${W.total} delivered">${gs.filter(g=>g.count).map(g=>`<i style="flex-grow:${g.count}"><b style="width:${pct(g)}%"></b></i>`).join('')}</div>
-    <nav class="dleg" aria-label="Jump to a game">${gs.filter(g=>g.count).map(g=>`<a href="#dg-${g.id}" style="flex-grow:${g.count}">${esc(game(g.id).name)} <b class="${g.missing?'':'done'}">${g.count-g.missing}/${g.count}</b></a>`).join('')}</nav>`:''}</section>`;
   let n=0;
   const body=gs.map(g=>{
     const G=game(g.id);n=0;
@@ -395,7 +403,7 @@ function viewFinal(){
     const fixes=g.fixes.length?`<div class="dtype"><div class="dtype-h"><h4>Fixes</h4><span>${g.fixes.length} · not counted</span></div><div class="grid">${g.fixes.map(p=>card(p,n++)).join('')}</div></div>`:'';
     return `<section class="dgame" id="dg-${g.id}"><div class="shead"><img src="${G.img}" alt=""><h2>${esc(G.name)}</h2>${g.count?`<b class="miss ${g.missing?'':'done'}">${g.count-g.missing}/${g.count}</b>`:''}${g.count?'':'<p>No plan for this game this week</p>'}</div>${types}${rest}${fixes}</section>`;
   }).join('');
-  return gameChips(IN.final)+head+(body||'<p class="empty2">Nothing in final review for these games.</p>');
+  return gameChips(IN.final).replace('<button class="chip edit" data-settings>Edit games</button>','<button class="chip edit" data-settings>Edit games</button><button class="chip edit" data-sk="1">Edit week plan</button>')+(body||'<p class="empty2">Nothing in final review for these games.</p>');
 }
 function viewList(k,empty){
   const v=visible().filter(IN[k]).sort((a,b)=>(a.fb?1:0)-(b.fb?1:0)||b.d-a.d);
@@ -405,31 +413,37 @@ function viewMine(){
   const order={wip:0,preview:1,ready:2,send:3,brief:4};
   return grid(visible().sort((a,b)=>order[a.s]-order[b.s]),'Nothing assigned to you yet.');
 }
-function slotHtml(p,label){
-  if(!p) return label?`<span class="free">${label}</span>`:'';
-  const[sl]=STAGE[p.s];
-  return `<div class="gslot" data-open="${esc(p.t)}"><img src="${A}covers/${p.c}.jpg" alt=""><div><b>${esc(p.t)}</b><small>${esc(game(p.g).name)} · ${p.s==='brief'?'in the queue':sl+' · '+p.d+'d'}</small></div></div>`;
+function dateBack(d){const day=4-d;return day>=1?`${day} Dec`:`${30+day} Nov`}
+function gslot(p){
+  if(!p) return `<button class="sl need" data-brief><b>Brief needed</b><small>Open slot</small></button>`;
+  const G=game(p.g),q=p.s==='brief';
+  const age=q?'In the queue · not started':(p.d<1?'Less than 1 day in work':`${p.d} day${p.d>1?'s':''} in work`);
+  return `<button class="sl ${q?'q':''}" data-open="${esc(p.t)}"><span class="k"><img src="${G.img}" alt="${esc(G.name)}" title="${esc(G.name)}">${q?'In the queue':'In work'}</span><b>${esc(p.t)} ↗</b><span class="wk">Week ${p.wk}</span><span class="age">${age}</span><span class="tr">${q?'':`<i style="width:${Math.min(100,Math.max(4,p.d/14*100))}%"></i>`}</span>${q?'':`<span class="since">Moved to WIP · ${dateBack(p.d)}</span>`}</button>`;
 }
 function viewGen(){
-  const v=P.filter(p=>follow.includes(p.g));
-  return TEAMS.map(t=>{
-    const ppl=PEOPLE.filter(p=>p.t===t.id);
-    if(!ppl.length) return '';
-    const rows=ppl.map(pp=>{
-      const mine=v.filter(p=>p.o===pp.n);
-      const work=mine.filter(p=>p.s!=='brief'&&p.s!=='send').sort((a,b)=>b.d-a.d);
-      const queue=mine.filter(p=>p.s==='brief');
-      const slots=[work[0],work[1]||queue[0],work[1]?queue[0]:queue[1]];
-      const off=pp.off.includes(TODAY);
+  const v=P.filter(p=>follow.includes(p.g)&&(p.s==='wip'||p.s==='brief')&&p.o);
+  const rows=pp=>{
+    const mine=v.filter(p=>p.o===pp.n);
+    const work=mine.filter(p=>p.s==='wip').sort((a,b)=>b.d-a.d),queue=mine.filter(p=>p.s==='brief');
+    return [...work,...queue].slice(0,3);
+  };
+  const teams=TEAMS.map(t=>{
+    const ppl=PEOPLE.filter(p=>p.t===t.id);if(!ppl.length) return '';
+    const all=ppl.flatMap(rows),w=all.filter(p=>p.s==='wip').length,q=all.length-w;
+    return `<div class="wt-team" style="--c:${t.c};--tint:${t.tint}"><h3>${t.name}</h3><p>${t.note}</p><small>${ppl.length} people · ${w} in work · ${q} in the queue</small></div>`+
+    ppl.map(pp=>{const sl=rows(pp),off=pp.off.includes(TODAY);
       const offTxt=off?`Off today · back ${pp.back||'Mon'}`:pp.off.length?`Off ${pp.off.map(i=>['Mon','Tue','Wed','Thu','Fri'][i]).join(', ')}`:'';
-      return `<div class="who${off?' ':''}"><span class="av" style="--c:${t.c}">${ini(pp.n)}</span><div style="min-width:0"><b>${esc(pp.n)}</b><small>${mine.length?mine.length+' playable'+(mine.length>1?'s':''):'Free'}</small></div></div>
-        <div class="wk"><div class="dd">${DAYS.map((d,i)=>`<span class="${pp.off.includes(i)?'off':''} ${i===TODAY?'today':''}" title="${['Mon','Tue','Wed','Thu','Fri'][i]}${pp.off.includes(i)?' · off':''}">${d}</span>`).join('')}</div>${offTxt?`<small>${offTxt}</small>`:''}</div>
-        <div>${slotHtml(slots[0],'Free')}</div><div>${slotHtml(slots[1],'')}</div><div>${slotHtml(slots[2],'')}</div>`.replace(/<div class="who/,off?'<div class="who" style="opacity:.6':'<div class="who');
-    }).join('');
-    return `<section class="team"><h3><i style="--c:${t.c}"></i>${t.name} <span>${ppl.length}</span></h3>
-      <div class="gl"><div class="hd">Generalist</div><div class="hd">This week</div><div class="hd">01 In work</div><div class="hd">02 Next</div><div class="hd">03 After that</div>${rows}</div></section>`;
+      return `<div class="wt-r" style="--c:${t.c}" data-person="${esc(pp.n.toLowerCase())} ${esc(sl.map(p=>p.t.toLowerCase()).join(' '))}"><div class="wt-p"><div class="nm"><span class="av" style="--c:${t.c}">${ini(pp.n)}</span><span>${esc(pp.n)}</span></div><small>${sl.length} / 3 slots filled</small>
+        <div class="wdays" aria-label="This week">${DAYS.map((d,i)=>`<span class="${pp.off.includes(i)?'off':''} ${i===TODAY?'today':''}" title="${['Mon','Tue','Wed','Thu','Fri'][i]}${pp.off.includes(i)?' · off':''}">${d}</span>`).join('')}</div>${offTxt?`<small class="offnote">${offTxt}</small>`:''}</div>
+        ${[0,1,2].map(i=>gslot(sl[i])).join('')}</div>`}).join('');
   }).join('');
+  const W=v.filter(p=>p.s==='wip').length,R=v.filter(p=>p.s==='brief').length;
+  return `<div class="wsum"><span><b>${PEOPLE.length}</b>generalists</span><span><b>${W}</b>games in work</span><span><b>${R}</b>assigned and ready</span></div>
+   <p class="wnote">Three slots per person: oldest started work first, then the next assignments. Empty slots show where another brief is needed. Blue days are days off.</p>
+   <input class="wsearch" id="wsearch" placeholder="Find a person or game…" aria-label="Find a person or game">
+   <div class="wt"><div class="wt-h"><span>Generalist</span><span>01 · In work</span><span>02 · Next</span><span>03 · After that</span></div>${teams}</div>`;
 }
+document.addEventListener('input',e=>{if(e.target.id==='wsearch'){const q=e.target.value.toLowerCase();document.querySelectorAll('.wt-r').forEach(r=>r.style.display=r.dataset.person.includes(q)?'':'none')}});
 function viewWeek(){
   const v=visible();
   return `<div class="weeks">${WEEKS.map((w,i)=>{
