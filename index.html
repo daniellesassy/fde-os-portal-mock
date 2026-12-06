@@ -58,6 +58,7 @@
 .wt-p .offnote{color:var(--off);font-weight:700}
 .sl{border-radius:12px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:4px;background:#f1e3cc;border-left:3px solid #c98a3c;cursor:pointer;text-align:left;font:inherit;color:inherit;border-top:0;border-right:0;border-bottom:0}
 .sl:hover{filter:brightness(.98)}
+.sl.other{opacity:.45}
 .sl .k{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9a6a2c}
 .sl .k img{width:16px;height:16px;border-radius:4px;object-fit:cover}
 .sl b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -418,7 +419,7 @@ function gslot(p){
   if(!p) return `<button class="sl need" data-brief><b>Brief needed</b><small>Open slot</small></button>`;
   const G=game(p.g),q=p.s==='brief';
   const age=q?'In the queue · not started':(p.d<1?'Less than 1 day in work':`${p.d} day${p.d>1?'s':''} in work`);
-  return `<button class="sl ${q?'q':''}" data-open="${esc(p.t)}"><span class="k"><img src="${G.img}" alt="${esc(G.name)}" title="${esc(G.name)}">${q?'In the queue':'In work'}</span><b>${esc(p.t)} ↗</b><span class="wk">Week ${p.wk}</span><span class="age">${age}</span><span class="tr">${q?'':`<i style="width:${Math.min(100,Math.max(4,p.d/14*100))}%"></i>`}</span>${q?'':`<span class="since">Moved to WIP · ${dateBack(p.d)}</span>`}</button>`;
+  return `<button class="sl ${q?'q':''} ${gameF&&p.g!==gameF?'other':''}" data-open="${esc(p.t)}"><span class="k"><img src="${G.img}" alt="${esc(G.name)}" title="${esc(G.name)}">${q?'In the queue':'In work'}</span><b>${esc(p.t)} ↗</b><span class="wk">Week ${p.wk}</span><span class="age">${age}</span><span class="tr">${q?'':`<i style="width:${Math.min(100,Math.max(4,p.d/14*100))}%"></i>`}</span>${q?'':`<span class="since">Moved to WIP · ${dateBack(p.d)}</span>`}</button>`;
 }
 function viewGen(){
   const v=P.filter(p=>follow.includes(p.g)&&(p.s==='wip'||p.s==='brief')&&p.o);
@@ -428,7 +429,7 @@ function viewGen(){
     return [...work,...queue].slice(0,3);
   };
   const teams=TEAMS.map(t=>{
-    const ppl=PEOPLE.filter(p=>p.t===t.id);if(!ppl.length) return '';
+    const ppl=PEOPLE.filter(p=>p.t===t.id&&(!gameF||rows(p).some(x=>x.g===gameF)));if(!ppl.length) return '';
     const all=ppl.flatMap(rows),w=all.filter(p=>p.s==='wip').length,q=all.length-w;
     return `<div class="wt-team" style="--c:${t.c};--tint:${t.tint}"><h3>${t.name}</h3><p>${t.note}</p><small>${ppl.length} people · ${w} in work · ${q} in the queue</small></div>`+
     ppl.map(pp=>{const sl=rows(pp),off=pp.off.includes(TODAY);
@@ -437,16 +438,18 @@ function viewGen(){
         <div class="wdays" aria-label="This week">${DAYS.map((d,i)=>`<span class="${pp.off.includes(i)?'off':''} ${i===TODAY?'today':''}" title="${['Mon','Tue','Wed','Thu','Fri'][i]}${pp.off.includes(i)?' · off':''}">${d}</span>`).join('')}</div>${offTxt?`<small class="offnote">${offTxt}</small>`:''}</div>
         ${[0,1,2].map(i=>gslot(sl[i])).join('')}</div>`}).join('');
   }).join('');
-  const W=v.filter(p=>p.s==='wip').length,R=v.filter(p=>p.s==='brief').length;
-  return `<div class="wsum"><span><b>${PEOPLE.length}</b>generalists</span><span><b>${W}</b>games in work</span><span><b>${R}</b>assigned and ready</span></div>
-   <p class="wnote">Three slots per person: oldest started work first, then the next assignments. Empty slots show where another brief is needed. Blue days are days off.</p>
+  const vg=gameF?v.filter(p=>p.g===gameF):v;
+  const W=vg.filter(p=>p.s==='wip').length,R=vg.filter(p=>p.s==='brief').length;
+  const nP=gameF?PEOPLE.filter(pp=>rows(pp).some(x=>x.g===gameF)).length:PEOPLE.length;
+  return gameChips(p=>(p.s==='wip'||p.s==='brief')&&p.o)+`<div class="wsum"><span><b>${nP}</b>generalists</span><span><b>${W}</b>games in work</span><span><b>${R}</b>assigned and ready</span></div>
+   <p class="wnote">Three slots per person: oldest started work first, then the next assignments. Empty slots show where another brief is needed. Blue days are days off.${gameF?` Showing people with ${esc(game(gameF).name)} work, with their full load; other games are faded.`:''}</p>
    <input class="wsearch" id="wsearch" placeholder="Find a person or game…" aria-label="Find a person or game">
    <div class="wt"><div class="wt-h"><span>Generalist</span><span>01 · In work</span><span>02 · Next</span><span>03 · After that</span></div>${teams}</div>`;
 }
 document.addEventListener('input',e=>{if(e.target.id==='wsearch'){const q=e.target.value.toLowerCase();document.querySelectorAll('.wt-r').forEach(r=>r.style.display=r.dataset.person.includes(q)?'':'none')}});
 function viewWeek(){
   const v=visible();
-  return `<div class="weeks">${WEEKS.map((w,i)=>{
+  return gameChips(p=>true)+`<div class="weeks">${WEEKS.map((w,i)=>{
     const wk=i+1;
     const del=v.filter(p=>p.wk===wk&&p.s!=='brief'),br=v.filter(p=>p.wk===wk&&p.s==='brief');
     const lane=(name,list,target)=>{
@@ -458,7 +461,7 @@ function viewWeek(){
         return `<li class="slot"><span class="sn">${k+1}</span><button class="sthumb" data-open="${esc(p.t)}" tabindex="-1"><img src="${A}covers/${p.c}.jpg" alt=""></button><div class="sm"><button class="st" data-open="${esc(p.t)}">${esc(p.t)}</button><span class="so">${esc(game(p.g).name)} · ${esc(p.o||'Not assigned')}</span><span class="status tone-${tone}"><i></i>${sl}</span></div></li>`}).join('');
       return `<div class="lane"><div class="lh"><b>${name}</b><span class="ln ${short?'short':'ok'}">${n}/${target}${short?' · '+(target-n)+' to go':''}</span></div><div class="wbar">${bar}</div><ol class="slots">${slots}</ol></div>`;
     };
-    return `<div class="week ${i===0?'now':''}"><div class="wh"><b>${w[0]}</b>${i===0?'<em>This week</em>':''}<span class="wd">${w[1]}</span></div>${lane('Playables',del,as==='generalist'?Math.max(del.length,1):(skTotal(wk,follow)||5))}${lane('Briefs',br,as==='generalist'?Math.max(br.length,1):5)}</div>`;
+    return `<div class="week ${i===0?'now':''}"><div class="wh"><b>${w[0]}</b>${i===0?'<em>This week</em>':''}<span class="wd">${w[1]}</span></div>${lane('Playables',del,as==='generalist'?Math.max(del.length,1):(skTotal(wk,gameF?[gameF]:follow)||5))}${lane('Briefs',br,as==='generalist'?Math.max(br.length,1):5)}</div>`;
   }).join('')}</div>`;
 }
 function render(){
